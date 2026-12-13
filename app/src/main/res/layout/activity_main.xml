@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <FrameLayout
+        android:id="@+id/viewfinder"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintDimensionRatio="H,3:4"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.jio.procamera.ViewfinderOverlayView
+            android:id="@+id/overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <View
+            android:id="@+id/flashView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0"
+            android:background="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvCountdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textColor="@color/amber"
+            android:textSize="96sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_hud"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView android:id="@+id/tvFlash" style="@style/HudBtn"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" />
+        <TextView android:id="@+id/tvGrid" style="@style/HudBtn"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" />
+        <TextView android:id="@+id/tvRatio" style="@style/HudBtn"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" />
+        <TextView android:id="@+id/tvTimer" style="@style/HudBtn"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/bottomPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_hud"
+        android:orientation="vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/tvTelemetry"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:text="F/--  •  --  •  ISO --  •  AWB"
+            android:textColor="@color/amber"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:id="@+id/proPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/tvParamIso" style="@style/Chip"
+                    android:layout_width="wrap_content" android:layout_height="28dp"
+                    android:layout_marginEnd="6dp" android:text="ISO" />
+                <TextView android:id="@+id/tvParamShutter" style="@style/Chip"
+                    android:layout_width="wrap_content" android:layout_height="28dp"
+                    android:layout_marginEnd="6dp" android:text="SHUTTER" />
+                <TextView android:id="@+id/tvParamFocus" style="@style/Chip"
+                    android:layout_width="wrap_content" android:layout_height="28dp"
+                    android:layout_marginEnd="6dp" android:text="FOCUS" />
+                <TextView android:id="@+id/tvParamWb" style="@style/Chip"
+                    android:layout_width="wrap_content" android:layout_height="28dp"
+                    android:text="WB" />
+            </LinearLayout>
+
+            <com.jio.procamera.DialView
+                android:id="@+id/dial"
+                android:layout_width="match_parent"
+                android:layout_height="56dp" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/filterRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/tvBokeh" style="@style/Chip"
+                android:layout_width="wrap_content" android:layout_height="26dp"
+                android:layout_marginEnd="6dp" android:text="BOKEH" />
+            <TextView android:id="@+id/tvGrain" style="@style/Chip"
+                android:layout_width="wrap_content" android:layout_height="26dp"
+                android:layout_marginEnd="6dp" android:text="GRAIN" />
+            <TextView android:id="@+id/tvVignette" style="@style/Chip"
+                android:layout_width="wrap_content" android:layout_height="26dp"
+                android:layout_marginEnd="6dp" android:text="VIGNETTE" />
+            <TextView android:id="@+id/tvMark" style="@style/Chip"
+                android:layout_width="wrap_content" android:layout_height="26dp"
+                android:text="STAMP" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_pill"
+            android:orientation="horizontal"
+            android:padding="2dp">
+
+            <TextView android:id="@+id/tvModeAuto"
+                android:layout_width="86dp" android:layout_height="match_parent"
+                android:background="@drawable/bg_mode" android:fontFamily="sans-serif-medium"
+                android:gravity="center" android:letterSpacing="0.1" android:text="AUTO"
+                android:textColor="@color/chip_text" android:textSize="12sp" />
+            <TextView android:id="@+id/tvModePro"
+                android:layout_width="110dp" android:layout_height="match_parent"
+                android:background="@drawable/bg_mode" android:fontFamily="sans-serif-medium"
+                android:gravity="center" android:letterSpacing="0.1" android:text="PRO DSLR"
+                android:textColor="@color/chip_text" android:textSize="12sp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="84dp">
+
+            <ImageView
+                android:id="@+id/imgThumb"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_gravity="start|center_vertical"
+                android:background="@drawable/bg_thumb"
+                android:contentDescription="Gallery"
+                android:padding="12dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_gallery" />
+
+            <View
+                android:id="@+id/btnShutter"
+                android:layout_width="68dp"
+                android:layout_height="68dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_shutter" />
+        </FrameLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
